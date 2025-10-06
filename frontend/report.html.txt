@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Attendance Report</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<h2>Attendance Report</h2>
+<table border="1" id="reportTable">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Date</th>
+      <th>Status</th>
+      <th>Check-in</th>
+      <th>Check-out</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<h3>Status Summary</h3>
+<canvas id="statusChart" width="400" height="200"></canvas>
+
+<script>
+const API="http://localhost:5000";
+
+async function loadReport(){
+  const res = await fetch(API+"/report");
+  const data = await res.json();
+
+  // Populate table
+  const tbody = document.querySelector("#reportTable tbody");
+  tbody.innerHTML = "";
+  data.forEach(r=>{
+    const tr=document.createElement("tr");
+    tr.innerHTML=`<td>${r.name}</td><td>${r.date}</td><td>${r.status}</td><td>${r.check_in||""}</td><td>${r.check_out||""}</td>`;
+    tbody.appendChild(tr);
+  });
+
+  // Count status
+  const statusCount = {Present:0,Absent:0,Late:0,"Half-day":0};
+  data.forEach(r=>{
+    if(statusCount[r.status]!==undefined) statusCount[r.status]++;
+  });
+
+  // Draw chart
+  const ctx = document.getElementById('statusChart').getContext('2d');
+  new Chart(ctx,{
+    type:'pie',
+    data:{
+      labels:Object.keys(statusCount),
+      datasets:[{
+        data:Object.values(statusCount),
+        backgroundColor:['green','red','orange','blue']
+      }]
+    }
+  });
+}
+
+loadReport();
+</script>
+</body>
+</html>

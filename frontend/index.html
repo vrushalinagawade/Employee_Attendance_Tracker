@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Admin Dashboard</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Attendance Tracker</a>
+    <div>
+      <a href="report.html" class="btn btn-light me-2">View Reports</a>
+      <button onclick="logout()" class="btn btn-light">Logout</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="row">
+    <!-- Add Employee -->
+    <div class="col-md-6">
+      <div class="card shadow mb-4 p-4">
+        <h5>Add Employee</h5>
+        <form id="addEmpForm" onsubmit="addEmployee(event)">
+          <div class="mb-2">
+            <label>Name</label>
+            <input id="empName" class="form-control" placeholder="Full Name" required>
+          </div>
+          <div class="mb-2">
+            <label>Designation</label>
+            <input id="empDesignation" class="form-control" placeholder="Job Title" required>
+          </div>
+          <div class="mb-2">
+            <label>Department</label>
+            <input id="empDept" class="form-control" placeholder="Department" required>
+          </div>
+          <div class="mb-2">
+            <label>Join Date</label>
+            <input id="empJoin" class="form-control" type="date" required>
+          </div>
+          <button type="submit" class="btn btn-success w-100">Add Employee</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Mark Attendance -->
+    <div class="col-md-6">
+      <div class="card shadow mb-4 p-4">
+        <h5>Mark Attendance</h5>
+        <form id="markAttendForm" onsubmit="markAttendance(event)">
+          <div class="mb-2">
+            <label>Employee ID</label>
+            <input id="attEmpId" class="form-control" placeholder="Employee ID" required>
+          </div>
+          <div class="mb-2">
+            <label>Date</label>
+            <input id="attDate" class="form-control" type="date" required>
+          </div>
+          <div class="mb-2">
+            <label>Status</label>
+            <select id="attStatus" class="form-control" required>
+              <option value="">Select Status</option>
+              <option value="Present">Present</option>
+              <option value="Absent">Absent</option>
+              <option value="Late">Late</option>
+              <option value="Half-day">Half-day</option>
+            </select>
+          </div>
+          <div class="mb-2">
+            <label>Check-in</label>
+            <input id="attCheckIn" class="form-control" type="time">
+          </div>
+          <div class="mb-2">
+            <label>Check-out</label>
+            <input id="attCheckOut" class="form-control" type="time">
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Mark Attendance</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>

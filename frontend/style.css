@@ -1,0 +1,31 @@
+/* Set background color for entire page */
+body {
+    background-color: #f8f9fa;
+    font-family: Arial, sans-serif;
+}
+
+/* Add rounded corners to all cards */
+.card {
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Headings color */
+h2, h3, h4, h5 {
+    color: #333;
+}
+
+/* Navbar adjustments */
+.navbar {
+    border-radius: 8px;
+}
+
+/* Table styling */
+table {
+    background-color: #fff;
+}
+
+/* Button hover effect */
+.btn:hover {
+    opacity: 0.9;
+}
